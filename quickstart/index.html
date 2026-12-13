@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akita Supermodem Quickstart | Encrypted UDP File Transfer</title>
+  <meta name="description" content="Run an encrypted UDP loopback file transfer with Akita Supermodem. Install from your source checkout, create two local peers, and verify the received file.">
+  <meta name="keywords" content="Akita Supermodem quickstart, encrypted UDP file transfer, localhost transfer, Python CLI">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#081528">
+  <link rel="canonical" href="https://akitalabsinc.github.io/akita-supermodem/quickstart/">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Akita Supermodem">
+  <meta property="og:title" content="Akita Supermodem Quickstart">
+  <meta property="og:description" content="Run an encrypted UDP transfer with two local peers and verify the received file.">
+  <meta property="og:url" content="https://akitalabsinc.github.io/akita-supermodem/quickstart/">
+  <meta property="og:image" content="https://akitalabsinc.github.io/akita-supermodem/assets/social-card.jpg">
+  <meta property="og:image:alt" content="Akita Supermodem. Move files across unreliable links.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Akita Supermodem quickstart for encrypted UDP file transfer",
+    "description": "Set up a loopback sender and receiver and verify the received file.",
+    "url": "https://akitalabsinc.github.io/akita-supermodem/quickstart/",
+    "inLanguage": "en",
+    "isPartOf": {"@id": "https://akitalabsinc.github.io/akita-supermodem/#website"},
+    "about": {"@id": "https://akitalabsinc.github.io/akita-supermodem/#software"},
+    "publisher": {"@type": "Organization", "name": "Akita Labs Inc.", "url": "https://akitalabs.ca/"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="../"><img src="../assets/akita-supermodem-mark.webp" alt="" width="40" height="40"><span>Akita <strong>Supermodem</strong></span></a>
+      <nav aria-label="Main navigation">
+        <a href="../#capabilities">Capabilities</a><a href="../#console">Console</a><a href="../protocol/">Protocol</a>
+      </nav>
+      <a class="button button-header" href="./" aria-current="page">Quickstart <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="guide-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Quickstart</span></nav>
+        <h1>Run an encrypted local transfer.</h1>
+        <p class="lede">Send a file between two UDP endpoints on one host and compare the result byte for byte.</p>
+      </div>
+    </header>
+    <div class="wrap section guide-layout">
+      <article class="guide-main">
+        <section id="install">
+          <h2>Install from your checkout</h2>
+          <p>Use a POSIX shell and Python 3.10 or newer. Run these commands from the Akita Supermodem source directory. For source access, <a href="mailto:info@akitalabs.ca?subject=Akita%20Supermodem%20source%20access">contact Akita Labs</a>.</p>
+          <pre><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+akita-supermodem doctor</code></pre>
+        </section>
+        <section id="receiver">
+          <h2>Start the receiver</h2>
+          <p>Generate a shared key for this test and start a UDP receiver on port 9001. The receiver exits after this transfer. Both peers use loopback addresses and have separate checkpoint roots.</p>
+          <pre><code>work=$(mktemp -d)
+printf 'Akita Supermodem loopback test\n' &gt; "$work/input.bin"
+export AKITA_SUPERMODEM_PSK="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+
+AKITA_CHECKPOINT_DIR="$work/receiver-state" \
+  akita-supermodem udp receive --bind 127.0.0.1:9001 \
+  --peer sender=127.0.0.1:9000 --profile wifi \
+  --max-payload-bytes 1200 --output-dir "$work/inbox" --once &amp;
+receiver_pid=$!</code></pre>
+        </section>
+        <section id="send">
+          <h2>Send and compare the files</h2>
+          <p>In the same shell, start the sender on port 9000. Both peers already have the shared key in their environment. Wait for the receiver, then check the inbox copy with <code>cmp</code>.</p>
+          <pre><code>AKITA_CHECKPOINT_DIR="$work/sender-state" \
+  akita-supermodem udp send "$work/input.bin" --bind 127.0.0.1:9000 \
+  --peer receiver=127.0.0.1:9001 --recipient receiver \
+  --profile wifi --max-payload-bytes 1200
+
+wait "$receiver_pid"
+cmp "$work/input.bin" "$work/inbox/input.bin" &amp;&amp; printf 'Verified: files match.\n'</code></pre>
+          <p>A successful comparison prints <code>Verified: files match.</code> If either port is in use, choose another pair and update both peer maps.</p>
+        </section>
+        <section id="console">
+          <h2>Open the operator console</h2>
+          <p>From the activated environment, run <code>akita-supermodem ui</code> and open <a href="http://127.0.0.1:8080/">127.0.0.1:8080</a> on the same machine. The Links &amp; peers page configures UDP or Meshtastic. The Transfers page shows current sessions and the Inbox lists verified files received by that console instance.</p>
+          <p class="callout">Keep the console on loopback for local operation. For remote access, place it behind an authenticated TLS proxy.</p>
+        </section>
+        <section class="guide-next" aria-labelledby="next-steps"><h2 id="next-steps">Choose your transport</h2><p><a class="text-link" href="../protocol/#adapters">Compare adapter options <span aria-hidden="true">→</span></a></p></section>
+      </article>
+      <nav class="guide-aside" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#install">Install</a><a href="#receiver">Start the receiver</a><a href="#send">Send and verify</a><a href="#console">Operator console</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-content">
+      <div><a class="brand" href="../"><img src="../assets/akita-supermodem-mark.webp" alt="" width="40" height="40"><span>Akita <strong>Supermodem</strong></span></a><p>Authenticated, resumable data transfer.<br>GPLv3 software.</p></div>
+      <nav aria-label="Footer navigation"><a href="./">Quickstart</a><a href="../protocol/">Protocol guide</a><a href="../llms.txt">Plain-text project index</a></nav>
+      <address><a href="https://akitalabs.ca/"><strong>Akita Labs Inc.</strong> <span aria-hidden="true">↗</span></a><a href="mailto:info@akitalabs.ca">info@akitalabs.ca</a><span>4551 Zimmerman Avenue<br>Niagara Falls, Ontario, Canada</span></address>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akita Supermodem Protocol | Recovery, Security, and Transports</title>
+  <meta name="description" content="How Akita Supermodem authenticates packets, recovers missing pieces, verifies publication, and integrates with IP, Meshtastic, MeshCore, Reticulum and LoRa.">
+  <meta name="keywords" content="Akita Supermodem protocol, selective retransmission, sealed checkpoint, Meshtastic file transfer, MeshCore, Reticulum, LoRaWAN">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#081528">
+  <link rel="canonical" href="https://akitalabsinc.github.io/akita-supermodem/protocol/">
+  <link rel="icon" href="../assets/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Akita Supermodem">
+  <meta property="og:title" content="Akita Supermodem Protocol Guide">
+  <meta property="og:description" content="Understand authenticated transfer, selective recovery, supported transport adapters and qualification scope.">
+  <meta property="og:url" content="https://akitalabsinc.github.io/akita-supermodem/protocol/">
+  <meta property="og:image" content="https://akitalabsinc.github.io/akita-supermodem/assets/social-card.jpg">
+  <meta property="og:image:alt" content="Akita Supermodem. Move files across unreliable links.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Akita Supermodem protocol, recovery, and transport adapters",
+    "description": "How the file transfer protocol authenticates packets, resumes transfers, and uses pluggable carriers.",
+    "url": "https://akitalabsinc.github.io/akita-supermodem/protocol/",
+    "inLanguage": "en",
+    "isPartOf": {"@id": "https://akitalabsinc.github.io/akita-supermodem/#website"},
+    "about": {"@id": "https://akitalabsinc.github.io/akita-supermodem/#software"},
+    "publisher": {"@type": "Organization", "name": "Akita Labs Inc.", "url": "https://akitalabs.ca/"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="../"><img src="../assets/akita-supermodem-mark.webp" alt="" width="40" height="40"><span>Akita <strong>Supermodem</strong></span></a>
+      <nav aria-label="Main navigation">
+        <a href="../#capabilities">Capabilities</a><a href="../#console">Console</a><a href="./" aria-current="page">Protocol</a>
+      </nav>
+      <a class="button button-header" href="../quickstart/">Quickstart <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <header class="guide-hero">
+      <div class="wrap">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a><span aria-hidden="true">/</span><span aria-current="page">Protocol guide</span></nav>
+        <h1>How Supermodem transfers a file.</h1>
+        <p class="lede">A transport-independent transfer layer for addressed packets. The network carries the packets, and Supermodem handles the file session.</p>
+      </div>
+    </header>
+    <div class="wrap section guide-layout">
+      <article class="guide-main">
+        <section id="transfer">
+          <h2>The transfer lifecycle</h2>
+          <ol>
+            <li><strong>Open an authenticated session.</strong> The CLI and console use the encrypted transfer manager. Software authentication uses a shared secret. OEM integrations can supply a supported key provider.</li>
+            <li><strong>Fit pieces to the link.</strong> A transfer profile sets its pacing, retry policy, and frame budget. The sender streams pieces from disk, and optionally compresses them when it saves payload bytes.</li>
+            <li><strong>Report progress and repair gaps.</strong> Cumulative acknowledgements, bounded selective feedback, and missing-piece requests keep feedback compact and help the sender target retransmissions.</li>
+            <li><strong>Verify and publish.</strong> The receiver checks CRC-32C and SHA-256 piece hashes, verifies the assembled file, and publishes it through the configured inbox or application save path.</li>
+          </ol>
+        </section>
+        <section id="recovery">
+          <h2>Recovery after a loss or restart</h2>
+          <p>Missing pieces can be requested within an active session. With checkpointing in use, a restarted receiver can restore a session after an authenticated retry from the original peer passes replay checks. It verifies recorded staged pieces before acknowledging progress.</p>
+          <p>Publication journals and sealed terminal receipts help a receiver resume a partially completed publication and answer a fresh retry after publishing. Retention and storage limits bound how long the receiver keeps that state.</p>
+          <p>Receive recovery depends on the original sender maintaining a compatible session and the receiver retaining its checkpoint and staging data. Configure the console and service around the expected contact duration and outage schedule.</p>
+        </section>
+        <section id="adapters">
+          <h2>Select a transport adapter</h2>
+          <dl class="transport-list">
+            <div><dt>UDP/IP</dt><dd>Explicit peer maps for routed IP, Wi-Fi, and tunnels. Supported in the CLI and operator console.</dd></div>
+            <div><dt>TCP</dt><dd>Framed datagrams over one connection per peer. Available in the CLI for links that block UDP.</dd></div>
+            <div><dt>Meshtastic</dt><dd>Optional radio SDK integration and a small-packet preset. A configured device is required.</dd></div>
+            <div><dt>MeshCore and Reticulum</dt><dd>Library adapters for small MeshCore text frames and established Reticulum Links, with bounded reassembly.</dd></div>
+            <div><dt>LoRa and LoRaWAN</dt><dd>Library adapters at a raw-LoRa driver or LoRaWAN device/server bridge. The application owns airtime policy and the carrier SDK.</dd></div>
+            <div><dt>OEM datagrams</dt><dd>The callback adapter integrates with application-defined addressing, MTU, and optional link observations.</dd></div>
+          </dl>
+        </section>
+        <section id="qualification">
+          <h2>Qualification and limits</h2>
+          <p>Current space-link work uses synthetic two-endpoint cases for latency, asymmetric feedback, and interrupted contact. Flight tests, a qualified multi-hop space mesh, and CCSDS interoperability remain qualification work.</p>
+          <p>For an embedded deployment, test the actual modem or SDK with its effective payload cap, queue behavior, duty cycle, outages, and storage budget. The adapter contract gives the transfer engine those link constraints.</p>
+        </section>
+        <section id="faq">
+          <h2>Common questions</h2>
+          <div class="qa">
+            <details><summary>Does Supermodem need Meshtastic?</summary><p>Mesh hardware is optional. You can run a local UDP test or integrate an application transport using the datagram adapter.</p></details>
+            <details><summary>What happens if a link drops partway through a file?</summary><p>The receiver can request missing pieces when contact resumes, subject to session timeout, retry limits, and checkpoint retention.</p></details>
+            <details><summary>Can I embed the transfer engine in my application?</summary><p>The Python transfer manager accepts a transport adapter and a receive save callback. Use the protocol’s resource limits and account for the project’s GPLv3 license when integrating it.</p></details>
+          </div>
+        </section>
+        <section class="guide-next" aria-labelledby="try-title"><h2 id="try-title">Try it over UDP</h2><p><a class="text-link" href="../quickstart/">Run a verified loopback transfer <span aria-hidden="true">→</span></a></p></section>
+      </article>
+      <nav class="guide-aside" aria-label="On this page">
+        <strong>On this page</strong>
+        <a href="#transfer">Transfer lifecycle</a><a href="#recovery">Recovery</a><a href="#adapters">Adapters</a><a href="#qualification">Qualification</a><a href="#faq">Common questions</a>
+      </nav>
+    </div>
+  </main>
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-content">
+      <div><a class="brand" href="../"><img src="../assets/akita-supermodem-mark.webp" alt="" width="40" height="40"><span>Akita <strong>Supermodem</strong></span></a><p>Authenticated, resumable data transfer.<br>GPLv3 software.</p></div>
+      <nav aria-label="Footer navigation"><a href="../quickstart/">Quickstart</a><a href="./">Protocol guide</a><a href="../llms.txt">Plain-text project index</a></nav>
+      <address><a href="https://akitalabs.ca/"><strong>Akita Labs Inc.</strong> <span aria-hidden="true">↗</span></a><a href="mailto:info@akitalabs.ca">info@akitalabs.ca</a><span>4551 Zimmerman Avenue<br>Niagara Falls, Ontario, Canada</span></address>
+    </div>
+  </footer>
+</body>
+</html>

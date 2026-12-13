@@ -1,0 +1,17 @@
+# Akita Supermodem
+
+> A GPLv3 transfer protocol and Python toolkit for encrypted, resumable file transfers over IP, mesh radio, and application-provided datagram links.
+
+Supermodem operates above the transport adapter. It handles authenticated packets, replay rejection, selective retransmission, sealed receive checkpoints, and verification before publication.
+
+## Project pages
+
+- [Product overview and console screenshots](https://akitalabsinc.github.io/akita-supermodem/): Transfer features, supported network integrations, and the local operator console.
+- [Protocol guide](https://akitalabsinc.github.io/akita-supermodem/protocol/): Transfer lifecycle, recovery, adapter roles, and qualification scope.
+- [Local UDP quickstart](https://akitalabsinc.github.io/akita-supermodem/quickstart/): Installation from a source checkout, two loopback endpoints, and a byte-for-byte verification step.
+
+## Scope and contact
+
+UDP/IP and Meshtastic have CLI and console workflows. Framed TCP is available in the CLI. MeshCore, Reticulum, raw LoRa, and LoRaWAN have library adapter boundaries. Space-link evidence currently comes from synthetic two-endpoint tests. Flight qualification and mission-standard interoperability are future work.
+
+[Akita Labs Inc.](https://akitalabs.ca/) · info@akitalabs.ca · 4551 Zimmerman Avenue, Niagara Falls, Ontario, Canada

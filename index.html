@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akita Supermodem | Resumable File Transfer for Mesh and IP</title>
+  <meta name="description" content="Akita Supermodem is an open-source protocol for encrypted, resumable file transfer over IP, Meshtastic and custom datagram networks. Explore the operator console and try a local transfer.">
+  <meta name="keywords" content="Akita Supermodem, resumable file transfer, encrypted file transfer, mesh networking, Meshtastic, UDP, LoRa, datagram transport">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#081528">
+  <link rel="canonical" href="https://akitalabsinc.github.io/akita-supermodem/">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Akita Supermodem">
+  <meta property="og:title" content="Akita Supermodem | Resumable File Transfer">
+  <meta property="og:description" content="Encrypted, resumable file transfer over IP, Meshtastic and custom datagram networks.">
+  <meta property="og:url" content="https://akitalabsinc.github.io/akita-supermodem/">
+  <meta property="og:image" content="https://akitalabsinc.github.io/akita-supermodem/assets/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Akita Supermodem. Move files across unreliable links.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://akitalabs.ca/#organization",
+        "name": "Akita Labs Inc.",
+        "url": "https://akitalabs.ca/",
+        "email": "info@akitalabs.ca",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "4551 Zimmerman Avenue",
+          "addressLocality": "Niagara Falls",
+          "addressRegion": "ON",
+          "addressCountry": "CA"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://akitalabsinc.github.io/akita-supermodem/#website",
+        "url": "https://akitalabsinc.github.io/akita-supermodem/",
+        "name": "Akita Supermodem",
+        "inLanguage": "en",
+        "publisher": {"@id": "https://akitalabs.ca/#organization"}
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://akitalabsinc.github.io/akita-supermodem/#software",
+        "name": "Akita Supermodem",
+        "url": "https://akitalabsinc.github.io/akita-supermodem/",
+        "description": "A transport-independent protocol and Python toolkit for encrypted, resumable file transfer over IP, mesh radio and application-supplied datagram links.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, BSD",
+        "softwareRequirements": "Python 3.10 or newer",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "image": "https://akitalabsinc.github.io/akita-supermodem/assets/akita-supermodem-mark.webp",
+        "screenshot": [
+          "https://akitalabsinc.github.io/akita-supermodem/assets/console-overview.webp",
+          "https://akitalabsinc.github.io/akita-supermodem/assets/console-transfer-details.webp",
+          "https://akitalabsinc.github.io/akita-supermodem/assets/console-link-setup.webp"
+        ],
+        "featureList": [
+          "Authenticated encryption and replay protection",
+          "Selective retransmission and sealed receive checkpoints",
+          "UDP/IP, TCP, Meshtastic and application-supplied transports"
+        ],
+        "mainEntityOfPage": "https://akitalabsinc.github.io/akita-supermodem/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-content">
+      <a class="brand" href="./" aria-current="page">
+        <img src="assets/akita-supermodem-mark.webp" alt="" width="40" height="40">
+        <span>Akita <strong>Supermodem</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#console">Console</a>
+        <a href="protocol/">Protocol</a>
+      </nav>
+      <a class="button button-header" href="quickstart/">Quickstart <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/ground-station.webp" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="wrap hero-content">
+        <p class="eyebrow">Open-source transfer protocol</p>
+        <h1 id="hero-title">Move files across<br class="desktop-break"> unreliable links.</h1>
+        <p class="lede">Akita Supermodem transfers files with authenticated encryption and resumable delivery over IP, mesh radio, and custom datagram links.</p>
+        <div class="actions">
+          <a class="button button-primary" href="quickstart/">Run a local transfer <span aria-hidden="true">↗</span></a>
+          <a class="button button-outline" href="#console">See the console <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="hero-note">Ground station concept illustration</div>
+    </section>
+
+    <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Transfer capabilities</p>
+            <h2 id="capabilities-title">Recover the pieces<br class="desktop-break"> that went missing.</h2>
+          </div>
+          <p>Small packets, outages, and limited bandwidth change how a file moves. Supermodem gives applications a transfer engine that accounts for those conditions.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">↻</span>
+            <h3>Resume interrupted transfers</h3>
+            <p>Request missing or damaged pieces selectively. Sealed receive checkpoints let a compatible sender resume after a receiver restart.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">✓</span>
+            <h3>Authenticate and verify</h3>
+            <p>Authenticate encrypted packets, reject replays, and verify received data with CRC-32C and SHA-256 before publication.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">⇄</span>
+            <h3>Fit the transport</h3>
+            <p>Set frame budgets and per-transfer sizing. Pluggable adapters let the same protocol run over routed IP, radio links, or an application datagram API.</p>
+          </article>
+        </div>
+        <a class="text-link" href="protocol/">Read the protocol guide <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="console-band" id="console" aria-labelledby="console-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Local operator console</p>
+            <h2 id="console-title">See how a transfer<br class="desktop-break"> is progressing.</h2>
+          </div>
+          <p>Set up links, inspect transfer progress and retry activity, and download verified files from the inbox. These screenshots show the actual console using simulated data.</p>
+        </div>
+        <div class="screen-grid">
+          <figure class="screen screen-main">
+            <a href="assets/console-overview.webp" aria-label="Open full-size console overview screenshot">
+              <img src="assets/console-overview.webp" width="1440" height="995" loading="lazy" decoding="async" alt="Akita Supermodem command center with a UDP link, active transfer counts, staging admission, and link telemetry">
+            </a>
+            <figcaption><span><strong>Command center</strong><span>Connection health, capacity, and delivery metrics</span></span><a href="assets/console-overview.webp" aria-label="Open full-size command center image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="screen">
+            <a href="assets/console-transfer-details.webp" aria-label="Open full-size transfer diagnostics screenshot">
+              <img src="assets/console-transfer-details.webp" width="1440" height="1100" loading="lazy" decoding="async" alt="Transfer details panel showing an encrypted UDP send, acknowledged pieces, pacing, and queue feedback">
+            </a>
+            <figcaption><span><strong>Transfer diagnostics</strong><span>Progress, pacing, and queue feedback</span></span><a href="assets/console-transfer-details.webp" aria-label="Open full-size transfer diagnostics image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="screen">
+            <a href="assets/console-link-setup.webp" aria-label="Open full-size link configuration screenshot">
+              <img src="assets/console-link-setup.webp" width="1440" height="1100" loading="lazy" decoding="async" alt="Links and peers console page with a UDP transport selector, profile, payload cap, and explicit peer mapping">
+            </a>
+            <figcaption><span><strong>Link configuration</strong><span>Profiles, peer maps, and payload budgets</span></span><a href="assets/console-link-setup.webp" aria-label="Open full-size link configuration image">Full size <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap integrations" id="transports" aria-labelledby="transports-title">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Transport support</p>
+          <h2 id="transports-title">Choose the link<br class="desktop-break"> your system uses.</h2>
+        </div>
+        <p>Supermodem handles the transfer above the network adapter. Your network or driver supplies addressing, routing, and link connectivity.</p>
+      </div>
+      <dl class="transport-list">
+        <div><dt>IP networks</dt><dd>UDP/IP for Wi-Fi, routed networks, and IP meshes. Framed TCP is available through the CLI when UDP is unavailable.</dd><dd class="label">CLI · UDP console</dd></div>
+        <div><dt>Meshtastic</dt><dd>An optional radio adapter with CLI and console workflows for addressed transfers on a Meshtastic link.</dd><dd class="label">CLI · Console</dd></div>
+        <div><dt>Small-frame carriers</dt><dd>Library adapters for MeshCore, Reticulum, raw LoRa, and LoRaWAN through an application-owned driver or SDK.</dd><dd class="label">Integration API</dd></div>
+        <div><dt>Custom datagrams</dt><dd>Implement an adapter with peer addressing and a payload budget to attach an OEM link.</dd><dd class="label">Integration API</dd></div>
+      </dl>
+      <aside class="research" aria-labelledby="research-title">
+        <div>
+          <h3 id="research-title">Space and ground research</h3>
+          <p>Current synthetic tests cover latency, asymmetric feedback, and contact gaps between two endpoints. Flight qualification and mission-standard interoperability are future work.</p>
+        </div>
+        <a class="text-link" href="protocol/#qualification">Qualification scope <span aria-hidden="true">→</span></a>
+      </aside>
+    </section>
+
+    <section class="next-band" aria-labelledby="next-title">
+      <div class="wrap next-content">
+        <div><h2 id="next-title">Try a transfer on localhost.</h2><p>Run two encrypted UDP endpoints with a source checkout and Python. The guide includes a file verification step.</p></div>
+        <a class="button button-primary" href="quickstart/">Open the quickstart <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-content">
+      <div>
+        <a class="brand" href="./"><img src="assets/akita-supermodem-mark.webp" alt="" width="40" height="40"><span>Akita <strong>Supermodem</strong></span></a>
+        <p>Authenticated, resumable data transfer.<br>GPLv3 software.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="quickstart/">Quickstart</a><a href="protocol/">Protocol guide</a><a href="llms.txt">Plain-text project index</a>
+      </nav>
+      <address>
+        <a href="https://akitalabs.ca/"><strong>Akita Labs Inc.</strong> <span aria-hidden="true">↗</span></a>
+        <a href="mailto:info@akitalabs.ca">info@akitalabs.ca</a>
+        <span>4551 Zimmerman Avenue<br>Niagara Falls, Ontario, Canada</span>
+      </address>
+    </div>
+  </footer>
+</body>
+</html>
