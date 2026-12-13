@@ -61,7 +61,6 @@ h1, h2, h3 { text-wrap: balance; }
 .hero h1 { margin: 0 0 24px; font-size: clamp(3.15rem, 6.05vw, 6.1rem); line-height: .99; font-weight: 720; letter-spacing: -.082em; text-wrap: initial; }
 .lede { max-width: 485px; color: #dbe7f7; font-size: clamp(1.03rem, 1.5vw, 1.25rem); line-height: 1.6; }
 .hero .actions { margin-top: 33px; }
-.hero-note { position: absolute; right: max(50px, calc((100% - 1200px) / 2)); bottom: 20px; color: #dae7f7; font-family: var(--mono); font-size: .64rem; letter-spacing: .045em; }
 
 .section { padding-block: 83px; }
 .section-head { display: grid; grid-template-columns: 1.25fr .75fr; gap: 36px; align-items: end; margin-bottom: 36px; }
@@ -146,7 +145,6 @@ code { font-family: var(--mono); }
   .header-content { gap: 16px; }
   .header-content nav { gap: 18px; }
   .hero { min-height: 550px; }
-  .hero-note { right: 28px; }
   .section { padding-block: 61px; }
   .guide-layout { gap: 36px; }
 }
@@ -163,7 +161,6 @@ code { font-family: var(--mono); }
   .hero::after { background: linear-gradient(0deg, #061123 5%, #081528ea 36%, #09182c62 78%, #09182c38), linear-gradient(90deg, #08152880, transparent); }
   .hero h1 { margin-bottom: 13px; font-size: clamp(2.7rem, 10vw, 4.4rem); letter-spacing: -.075em; max-width: 580px; }
   .hero .actions { margin-top: 21px; }
-  .hero-note { right: 17px; bottom: 14px; font-size: .56rem; }
   .desktop-break { display: none; }
   .section { padding-block: 47px; }
   .section-head { grid-template-columns: 1fr; gap: 14px; margin-bottom: 24px; }
