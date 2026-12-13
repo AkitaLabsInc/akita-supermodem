@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Akita Supermodem Quickstart | Encrypted UDP File Transfer</title>
-  <meta name="description" content="Run an encrypted UDP loopback file transfer with Akita Supermodem. Install from your source checkout, create two local peers, and verify the received file.">
+  <meta name="description" content="Evaluate Akita Supermodem with an encrypted UDP loopback file transfer. Set up two local peers and verify the received file.">
   <meta name="keywords" content="Akita Supermodem quickstart, encrypted UDP file transfer, localhost transfer, Python CLI">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#081528">
@@ -56,7 +56,7 @@
       <article class="guide-main">
         <section id="install">
           <h2>Install from your checkout</h2>
-          <p>Use a POSIX shell and Python 3.10 or newer. Run these commands from the Akita Supermodem source directory. For source access, <a href="mailto:info@akitalabs.ca?subject=Akita%20Supermodem%20source%20access">contact Akita Labs</a>.</p>
+          <p>Use a POSIX shell and Python 3.10 or newer. Run these commands from your Akita Supermodem evaluation checkout. <a href="mailto:info@akitalabs.ca?subject=Akita%20Supermodem%20evaluation%20access">Contact Akita Labs for evaluation access</a>.</p>
           <pre><code>python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install .
@@ -89,7 +89,7 @@ cmp "$work/input.bin" "$work/inbox/input.bin" &amp;&amp; printf 'Verified: files
         </section>
         <section id="console">
           <h2>Open the operator console</h2>
-          <p>From the activated environment, run <code>akita-supermodem ui</code> and open <a href="http://127.0.0.1:8080/">127.0.0.1:8080</a> on the same machine. The Links &amp; peers page configures UDP or Meshtastic. The Transfers page shows current sessions and the Inbox lists verified files received by that console instance.</p>
+          <p>From the activated environment, run <code>akita-supermodem ui</code> and open <a href="http://127.0.0.1:8080/">127.0.0.1:8080</a> on the same machine. The Links &amp; peers page configures UDP or a supported mesh radio. The Transfers page shows current sessions and the Inbox lists verified files received by that console instance.</p>
           <p class="callout">Keep the console on loopback for local operation. For remote access, place it behind an authenticated TLS proxy.</p>
         </section>
         <section class="guide-next" aria-labelledby="next-steps"><h2 id="next-steps">Choose your transport</h2><p><a class="text-link" href="../protocol/#adapters">Compare adapter options <span aria-hidden="true">→</span></a></p></section>
@@ -102,7 +102,7 @@ cmp "$work/input.bin" "$work/inbox/input.bin" &amp;&amp; printf 'Verified: files
   </main>
   <footer class="site-footer" id="contact">
     <div class="wrap footer-content">
-      <div><a class="brand" href="../"><img src="../assets/akita-supermodem-mark.webp" alt="" width="40" height="40"><span>Akita <strong>Supermodem</strong></span></a><p>Authenticated, resumable data transfer.<br>GPLv3 software.</p></div>
+      <div><a class="brand" href="../"><img src="../assets/akita-supermodem-mark.webp" alt="" width="40" height="40"><span>Akita <strong>Supermodem</strong></span></a><p>Authenticated, resumable data transfer.<br><a href="mailto:info@akitalabs.ca?subject=Akita%20Supermodem%20commercial%20licensing">Commercial licensing inquiries</a></p></div>
       <nav aria-label="Footer navigation"><a href="./">Quickstart</a><a href="../protocol/">Protocol guide</a><a href="../llms.txt">Plain-text project index</a></nav>
       <address><a href="https://akitalabs.ca/"><strong>Akita Labs Inc.</strong> <span aria-hidden="true">↗</span></a><a href="mailto:info@akitalabs.ca">info@akitalabs.ca</a><span>4551 Zimmerman Avenue<br>Niagara Falls, Ontario, Canada</span></address>
     </div>
